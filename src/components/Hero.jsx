@@ -8,24 +8,19 @@ import {
   motion,
   animate,
 } from "framer-motion";
-
-import MyCV from "../assets/Mark_Porter_cv.docx"
+import { SITE } from "../lib/site";
 
 const handleCvClick = () => {
-  const url = MyCV; // Path to your CV
   const link = document.createElement("a");
-  link.href = url;
-  link.download = "Mark_Porter_cv.docx"; // Name the file for download
+  link.href = SITE.cvUrl;
+  link.download = "Mark_Porter_CV.docx";
   link.click();
 };
 
-
-// const COLORS_TOP = ["#13FFAA", "#1E67C6", "#CE84CF", "#DD335C"];
-const COLORS_TOP = ["#6366F1", "#FC037B", "#00EAFF"]; 
-
+const COLORS_TOP = ["#6366F1", "#FC037B", "#00EAFF"];
 
 const handleClick = () => {
-  document.getElementById('about-section').scrollIntoView()
+  document.getElementById("about-section").scrollIntoView();
 };
 
 export const Hero = () => {
@@ -46,25 +41,31 @@ export const Hero = () => {
 
   return (
     <motion.section
-      id='home-section'
+      id="home-section"
       style={{
         backgroundImage,
       }}
       className="relative grid min-h-screen place-content-center overflow-hidden bg-gray-950 px-4 py-24 text-gray-200"
     >
       <div className="relative z-10 flex flex-col items-center">
-        <motion.button 
+        <motion.button
           onClick={() => handleCvClick()}
-          className="group relative flex w-fit items-center gap-1.5 hover:scale-105 active:scale-95 mb-1.5 inline-block rounded-full bg-gray-600/50 px-3 py-1.5 text-sm">
+          className="group relative mb-1.5 flex w-fit items-center gap-1.5 rounded-full bg-gray-600/50 px-3 py-1.5 text-sm hover:scale-105 active:scale-95"
+        >
           Download My CV
-          <FiDownload className="transition-transform group-hover:scale-105 group-hover:rotate-12 group-active:-rotate-45" />
+          <FiDownload className="transition-transform group-hover:rotate-12 group-hover:scale-105 group-active:-rotate-45" />
         </motion.button>
-        <h1 className="max-w-3xl bg-gradient-to-br from-white to-gray-400 bg-clip-text text-center text-3xl font-black leading-tight text-transparent sm:text-5xl sm:leading-tight text-7xl md:leading-tight">
+        <h1 className="max-w-3xl bg-gradient-to-br from-white to-gray-400 bg-clip-text text-center text-5xl font-black leading-tight text-transparent sm:text-5xl sm:leading-tight md:text-7xl md:leading-tight">
           Mark Porter
         </h1>
-        <h2>Poynton, Stockport</h2>
-        <p className="my-6 max-w-xl text-center font-black text-base leading-relaxed md:text-lg md:leading-relaxed">
-          Senior AI Platform Engineer
+        <h2 className="mt-2 text-sm uppercase tracking-[0.2em] text-slate-400">
+          {SITE.location}
+        </h2>
+        <p className="my-6 max-w-xl text-center text-base font-black leading-relaxed md:text-lg md:leading-relaxed">
+          Founding Engineer at RelaxAI
+        </p>
+        <p className="mb-6 -mt-3 max-w-lg text-center text-sm text-slate-400 md:text-base">
+          Cloud, AI infrastructure and full-stack engineering.
         </p>
         <motion.button
           style={{
@@ -82,8 +83,6 @@ export const Hero = () => {
         >
           Learn about me!
           <FiArrowRight className="transition-transform group-hover:rotate-45 group-active:-rotate-12" />
-
-        
         </motion.button>
       </div>
 

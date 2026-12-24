@@ -1,98 +1,93 @@
 import {
-    SkillTreeGroup,
-    SkillTree,
-    SkillProvider,
-  } from 'beautiful-skill-tree';
-  
-  const SkillTreeCust = () => {
-    const data = [
-        {
-          id: 'hello-world',
-          title: 'Hello World',
-          tooltip: {
-            content:
-              'This node is the top most level, and will be unlocked, and ready to be clicked.',
-          },
-          children: [
-            {
-              id: 'hello-sun',
-              title: 'Hello Sun',
-              tooltip: {
-                content:
-                  'This is a parent of the top node, and will locked while the parent isn’t in a selected state.',
-              },
-              children: [],
-            },
-            {
-              id: 'hello-stars',
-              title: 'Hello Stars',
-              tooltip: {
-                content:
-                  'This is the child of ‘Hello World and the sibling of ‘Hello Sun’. Notice how the app takes care of the layout automatically? That’s why this is called Beautiful Skill Tree and not just ‘Skill Tree’. (Also the npm namespace had already been taken for the latter so (flick hair emoji).',
-              },
-              children: [],
-            },
-            {
-              id: 'hello-sun4',
-              title: 'Hello Sun',
-              tooltip: {
-                content:
-                  'This is a parent of the top node, and will locked while the parent isn’t in a selected state.',
-              },
-              children: [],
-            },
-            {
-              id: 'hello-sun3',
-              title: 'Hello Sun',
-              tooltip: {
-                content:
-                  'This is a parent of the top node, and will locked while the parent isn’t in a selected state.',
-              },
-              children: [],
-            },
-            {
-              id: 'hello-sun2',
-              title: 'Hello Sun',
-              tooltip: {
-                content:
-                  'This is a parent of the top node, and will locked while the parent isn’t in a selected state.',
-              },
-              children: [],
-            },
-          ],
-        },
-      ];
-  
-  return(
-    <div className="flex justify-center w-100">
-        <SkillProvider>
-            <SkillTreeGroup theme={{
-          headingFont: 'arial',
-          nodeDesktopFontSize: '20px',
-          headingFontSize: '20px',
-          headingFontColor: '#FFFFFE',
-          nodeDesktopTextNodeWidth: '200px',
-          treeBackgroundColor: '',
-          nodeAlternativeActiveBackgroundColor: 'green',
-          nodeAlternativeFontColor: '#FFFFFF',
-          nodeAltenativeActiveFontColor: 'FFFFFE',
-          // backgroundColor: 'black',
-        }}>
-            {({ skillCount }) => (
-            <SkillTree
-                treeId="first-tree"
-                title="Skill Tree"
-                data={data}
-                // collapsible
-                description="My first skill tree"
-            />
-            )}
-            </SkillTreeGroup>
-        </SkillProvider>
-    </div>  
-);
+  SkillTreeGroup,
+  SkillTree,
+  SkillProvider,
+} from 'beautiful-skill-tree';
+
+const trees = [
+  {
+    id: 'cloud-infra',
+    title: 'Cloud & Infra',
+    description:
+      'Building and running platforms on AWS and Civo — infrastructure as code, Kubernetes, CI/CD and secrets.',
+    children: [
+      { id: 'terraform', title: 'Terraform', tooltip: 'Infrastructure as code for cloud platforms.' },
+      { id: 'kubernetes', title: 'Kubernetes', tooltip: 'Container orchestration and cluster tooling.' },
+      { id: 'argocd', title: 'Argo CD', tooltip: 'GitOps deployments for Kubernetes.' },
+      { id: 'vault', title: 'Vault', tooltip: 'Secrets management for platforms and CI.' },
+    ],
+  },
+  {
+    id: 'ai-data',
+    title: 'AI & Data',
+    description: 'AI platform engineering, machine learning tooling and data stores.',
+    children: [
+      { id: 'python', title: 'Python', tooltip: 'My main language for tooling, services and MCP servers.' },
+      { id: 'pytorch', title: 'PyTorch', tooltip: 'Machine learning framework.' },
+      { id: 'sagemaker', title: 'SageMaker', tooltip: 'Managed ML platform on AWS.' },
+      { id: 'neo4j', title: 'Neo4j', tooltip: 'Graph database for connected data.' },
+    ],
+  },
+  {
+    id: 'apps',
+    title: 'Apps',
+    description: 'Web, mobile and developer tooling.',
+    children: [
+      { id: 'react', title: 'React', tooltip: 'Web frontends — including this site.' },
+      { id: 'swift', title: 'Swift / iOS', tooltip: 'iOS, watchOS and SwiftUI apps.' },
+      { id: 'typescript', title: 'TypeScript', tooltip: 'Typed JavaScript for apps and tooling.' },
+      { id: 'mcp', title: 'MCP servers', tooltip: 'Connecting agents to my own data and tools.' },
+    ],
+  },
+];
+
+const SkillTreeCust = () => {
+  return (
+    <div className="mx-auto max-w-4xl space-y-4 px-4">
+      <div className="w-full overflow-x-auto">
+      <SkillProvider>
+        <SkillTreeGroup
+          theme={{
+            headingFont: 'inherit',
+            nodeDesktopFontSize: '14px',
+            headingFontSize: '12px',
+            headingFontColor: '#FFFFFE',
+            nodeDesktopTextNodeWidth: '120px',
+            treeBackgroundColor: '',
+            nodeAlternativeActiveBackgroundColor: '#6366F1',
+            nodeAlternativeFontColor: '#FFFFFF',
+            nodeAltenativeActiveFontColor: '#FFFFFF',
+          }}
+        >
+          {() =>
+            trees.map((tree) => (
+              <div key={tree.id} className="overflow-x-auto">
+                <SkillTree
+                  treeId={tree.id}
+                  title={tree.title}
+                  data={[
+                    {
+                      id: tree.id,
+                      title: tree.title,
+                      tooltip: { content: tree.description },
+                      children: tree.children.map((skill) => ({
+                        id: skill.id,
+                        title: skill.title,
+                        tooltip: { content: skill.tooltip },
+                        children: [],
+                      })),
+                    },
+                  ]}
+                  description={tree.description}
+                />
+              </div>
+            ))
+          }
+        </SkillTreeGroup>
+      </SkillProvider>
+      </div>
+    </div>
+  );
 };
-
-
 
 export default SkillTreeCust;

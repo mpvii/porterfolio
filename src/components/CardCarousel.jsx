@@ -69,7 +69,7 @@ const CardCarousel = () => {
       >
         {/* CARDS */}
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-white text-5xl font-semibold pb-2 text-white md:flex-row md:gap-4">
+          <p className="mb-4 pb-2 text-center text-5xl font-semibold text-white md:flex-row md:gap-4">
              I have worked on Everything. <span className="text-indigo-500 font-semibold">Yes, even that.</span>
           </p>
           <motion.div
@@ -178,7 +178,7 @@ const items = [
     image: CloudComputing, // Use the same or another imported image
     category: "Amazon Web Services",
     title: "Infrastructure as Code",
-    description: "Over 6 years of AWS experience writing and deploying infrastructure to end-users, using AWS CloudFormation and Terraform.",
+    description: "8 years of AWS experience writing and deploying infrastructure to end-users, using AWS CloudFormation and Terraform.",
   },
   {
     id: 5,
@@ -192,7 +192,7 @@ const items = [
     image: DataScience, // Use the same or another imported image
     category: "Python | SageMaker | neo4j" ,
     title: "Data Science",
-    description: "Ran and supported countless data science projects on Platform. I also have anchor MSc in Artifical Intelligence and Data Science which I undertook whilst working full-time.",
+    description: "Ran and supported countless data science projects on Platform. I also have an MSc in Artificial Intelligence and Data Science which I undertook whilst working full-time.",
   },
   {
     id: 7,
@@ -206,7 +206,7 @@ const items = [
     image: Coding, // Use the same or another imported image
     category: "Python | Java | JavaScript | Bash",
     title: "Software Engineering",
-    description: "Over 10 years of experience coding in a variety of languages. I have also created and ran Python courses for internal employees at my previous organisation.",
+    description: "Over 8 years of experience coding in a variety of languages. I have also created and ran Python courses for internal employees at my previous organisation.",
   },
 //   {
 //     id: 8,
