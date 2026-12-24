@@ -1,6 +1,5 @@
 .App {
-  text-align: center;
-  /* padding: 20px; */
+  text-align: left;
 }
 
 .Skills {
@@ -17,9 +16,7 @@
   width: 100%;
   height: 100%;
   position: fixed;
-  /* background-color: black; */
   z-index: -10;
-  /* border: 100px solid red; */
 }
 
 .Portfolio {
@@ -30,27 +27,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* h1 {
-  font-size: 5em;
-  color: #FFFFFF;
+/* CardCarousel section keeps its centred headings */
+.carousel-section p {
+  text-align: left;
 }
-
-h2 {
-  font-size: 2.5em;
-  margin-top: 20px;
-}
-
-ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-li {
-  margin: 10px 0;
-}
-
-p {
-  font-size: 1.2em;
-  margin-top: 20px;
-}
- */

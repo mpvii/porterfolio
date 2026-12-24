@@ -9,9 +9,84 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #020617;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* Markdown rendering for blog posts */
+.post-body {
+  text-align: left;
+  color: #e2e8f0;
+  line-height: 1.75;
+  font-size: 1.075rem;
+}
+.post-body h1,
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  color: #f8fafc;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+.post-body h1 { font-size: 2rem; }
+.post-body h2 { font-size: 1.5rem; }
+.post-body h3 { font-size: 1.25rem; }
+.post-body p { margin: 1rem 0; }
+.post-body a {
+  color: #a5b4fc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-body a:hover { color: #c7d2fe; }
+.post-body ul,
+.post-body ol {
+  margin: 1rem 0 1rem 1.5rem;
+}
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li { margin: 0.35rem 0; }
+.post-body code {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.9em;
+  color: #c7d2fe;
+}
+.post-body pre {
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+.post-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+.post-body blockquote {
+  border-left: 3px solid #6366f1;
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  color: #cbd5e1;
+  font-style: italic;
+}
+.post-body hr {
+  border: none;
+  border-top: 1px solid #1e293b;
+  margin: 2rem 0;
+}
+.post-body img {
+  border-radius: 0.75rem;
+  margin: 1.25rem 0;
+  max-width: 100%;
 }

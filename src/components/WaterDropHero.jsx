@@ -1,71 +1,59 @@
 import { useEffect, useRef } from "react";
-import anime from "animejs";
 import { useAnimation, useInView, motion } from "framer-motion";
-import { useGlitch } from "react-powerglitch";
-
-import MyCV from "../assets/Mark_Porter_cv.docx"
-
+import { useNavigate } from "react-router-dom";
+import { SITE } from "../lib/site";
 import GlitchPhotoSwitcher from "./GlitchPhotoSwitcher";
 import WetPaintButton from "./WetPaintButton";
 
 const handleContactClick = () => {
-    window.location.href = "mailto:mrkprtr@hotmail.co.uk";
-    };
-
-const handleProfileClick = (element) => {
-    document.getElementById(element).scrollIntoView()
-  };
+  window.location.href = `mailto:${SITE.email}`;
+};
 
 const handleCvClick = () => {
-    const url = MyCV; // Path to your CV
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "Mark_Porter_cv.docx"; // Name the file for download
-    link.click();
+  const link = document.createElement("a");
+  link.href = SITE.cvUrl;
+  link.download = "Mark_Porter_CV.docx";
+  link.click();
 };
 
 const WaterDropHero = () => {
-  const glitch = useGlitch();
+  const navigate = useNavigate();
 
   return (
-    <section className="text-slate-100 overflow-hidden bg-slate-900 px-8 py-8 md:px-12">
-      <div className="relative flex flex-col items-center md:flex-row md:space-x-12 mx-auto max-w-5xl">
+    <section className="overflow-hidden bg-slate-900 px-8 py-16 text-slate-100 md:px-12">
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center md:flex-row md:space-x-12">
         {/* Text Content */}
-        <div className="relative z-10 text-center md:text-left flex-1 mb-6 md:mb-0">
-  <Reveal>
-    <h1 className="pointer-events-auto text-6xl font-black text-slate-100 md:text-8xl">
-      Hi, I'm Mark<span className="text-indigo-500">.</span>
-    </h1>
-  </Reveal>
-  <Reveal>
-    <h2 className="pointer-events-auto my-2 text-2xl text-slate-400 md:my-4 md:text-4xl">
-      I'm a{" "}
-      <span className="font-semibold text-indigo-500">
-        Full Stack Developer
-      </span>
-    </h2>
-  </Reveal>
-  <Reveal>
-    <p className="pointer-events-auto max-w-xl mx-auto md:mx-0 text-sm text-slate-300 md:text-base">
-      I've spent the last 6 years in industry building and scaling software.
-    </p>
-  </Reveal>
-  <Reveal>
-    <div className="flex-auto min-h-[100px] w-full place-content-center space-x-4 space-y-6 md:space-y-0 md:space-x-4 bg-slate-900 py-8 flex flex-col md:flex-row items-start md:items-center justify-start md:justify-center">
-      <WetPaintButton onClick={() => handleContactClick()} text="Contact Me" />
-      <WetPaintButton onClick={() => handleCvClick()} text="Download My CV" />
-      <WetPaintButton  onClick={() => handleProfileClick("footer-section")} text="View My Profiles" />
-    </div>
-  </Reveal>
-</div>
+        <div className="relative z-10 mb-6 flex-1 text-center md:mb-0 md:text-left">
+          <Reveal>
+            <h1 className="pointer-events-auto text-5xl font-black text-slate-100 md:text-7xl">
+              Hi, I'm Mark<span className="text-indigo-500">.</span>
+            </h1>
+          </Reveal>
+          <Reveal>
+            <h2 className="pointer-events-auto my-2 text-xl text-slate-400 md:my-4 md:text-3xl">
+              I'm a{" "}
+              <span className="font-semibold text-indigo-500">
+                Founding Engineer at RelaxAI
+              </span>
+            </h2>
+          </Reveal>
+          <Reveal>
+            <p className="pointer-events-auto mx-auto max-w-xl text-sm text-slate-300 md:mx-0 md:text-base">
+              I've spent the last 8 years building and scaling software — from
+              AI platforms and infrastructure as code to full-stack web, mobile
+              and developer tooling. These days I'm building at RelaxAI.
+            </p>
+          </Reveal>
+          <Reveal>
+            <div className="flex-auto flex w-full flex-col items-start justify-start space-x-4 space-y-6 place-content-center bg-slate-900 py-8 md:flex-row md:items-center md:justify-start md:space-x-4 md:space-y-0">
+              <WetPaintButton onClick={handleContactClick} text="Contact Me" />
+              <WetPaintButton onClick={handleCvClick} text="Download My CV" />
+              <WetPaintButton onClick={() => navigate("/blog")} text="Read the Blog" />
+            </div>
+          </Reveal>
+        </div>
         {/* Image/Photo Switcher */}
-        <motion.div
-          className="flex-1 w-full max-w-xs md:max-w-md mt-8 md:mt-0"
-        //   style={{ height: "90%" }}
-        //   initial={{ opacity: 0, x: 100 }}
-        //   animate={{ opacity: 1, x: 0 }}
-        //   transition={{ duration: 0.5 }}
-        >
+        <motion.div className="mt-8 w-full max-w-xs flex-1 md:mt-0 md:max-w-md">
           <GlitchPhotoSwitcher />
         </motion.div>
       </div>

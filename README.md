@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+# porterfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio site for Mark Porter — Founding Engineer at RelaxAI.
 
-## Available Scripts
+Built with **React 18 + Vite 8 + Tailwind CSS 3** and deployed to GitHub Pages at
+<https://mpvii.github.io/porterfolio/>.
 
-In the project directory, you can run:
+## Local development
 
-### `npm start`
+```bash
+npm install
+npm run dev      # http://localhost:5173/porterfolio/
+npm run build    # production build → dist/
+npm run preview  # serve the production build locally
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Deploying
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The site is a **GitHub Pages repository site** served from the `gh-pages` branch.
+After merging changes to `master`:
 
-### `npm test`
+```bash
+npm run deploy
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This builds `dist/` and pushes it to the `gh-pages` branch.
 
-### `npm run build`
+`vite.config.js` copies `dist/index.html` to `dist/404.html` so deep links like
+`/blog/<slug>` work on GitHub Pages (which serves `404.html` for unknown paths and
+lets React Router take over). Make sure `dist/.nojekyll` is present — keep
+`public/.nojekyll` checked in.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+index.html                  Vite entry HTML (root)
+public/                      Static files copied as-is: favicon, manifest, robots,
+                             .nojekyll, Mark_Porter_CV.docx
+src/
+  main.jsx                  React entry
+  App.jsx                   Router (BrowserRouter, basename from Vite base)
+  pages/                    Home, Blog, BlogPost, NotFound
+  components/               Hero, WaterDropHero, GlitchPhotoSwitcher, CardCarousel,
+                             SpinningBox, WetPaintButton, Skills, Experience,
+                             Projects, AgenticAi, Navbar, Footer
+  content/posts/            Blog posts as markdown files
+  data/                     experience.js, projects.js, skills.js
+  lib/                      site.js (contact links, CV URL), posts.js (blog loader)
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Adding a blog post
 
-### `npm run eject`
+Create a markdown file in `src/content/posts/`, e.g. `my-new-post.md`:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```md
+---
+title: My new post
+date: 2026-12-24
+summary: A short one-line summary shown on the blog index.
+tags: [web, meta]
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The post body, written in markdown.
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The filename (without `.md`) becomes the URL: `/blog/my-new-post`.
+Posts are picked up automatically by `src/lib/posts.js`; no index to update.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Updating content
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **CV:** replace `public/Mark_Porter_CV.docx` (same filename).
+- **Projects:** edit `src/data/projects.js` (`kind: "open-source"` gets a GitHub link;
+  `kind: "concept"` shows as a private/code-proprietary concept).
+- **Experience / education:** edit `src/data/experience.js`.
+- **Role, location, links:** `src/lib/site.js` and `index.html` meta tags.
+- **Skills:** edit the groups in `src/data/skills.js` (`SKILL_GROUPS` for the
+  category cards, `NEXT_SKILLS` for "next on my list"). Icons come from
+  `devicons-react/icons/<Name>`.
