@@ -14,5 +14,6 @@ export const NAV_LINKS = [
   { label: "About", section: "about-section" },
   { label: "Experience", section: "experience-section" },
   { label: "Projects", section: "projects-section" },
+  { label: "AI", section: "agentic-section" },
   { label: "Skills", section: "skills-section" },
 ];

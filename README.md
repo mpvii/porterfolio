@@ -42,7 +42,7 @@ src/
   pages/                    Home, Blog, BlogPost, NotFound
   components/               Hero, WaterDropHero, GlitchPhotoSwitcher, CardCarousel,
                              SpinningBox, WetPaintButton, Skills, Experience,
-                             Projects, Navbar, Footer
+                             Projects, AgenticAi, Navbar, Footer
   content/posts/            Blog posts as markdown files
   data/                     experience.js, projects.js, skills.js
   lib/                      site.js (contact links, CV URL), posts.js (blog loader)
