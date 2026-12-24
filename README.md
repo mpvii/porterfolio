@@ -41,10 +41,10 @@ src/
   App.jsx                   Router (BrowserRouter, basename from Vite base)
   pages/                    Home, Blog, BlogPost, NotFound
   components/               Hero, WaterDropHero, GlitchPhotoSwitcher, CardCarousel,
-                             SpinningBox, WetPaintButton, SkillsGallery, SkillTree,
-                             SkillsFuture, Experience, Projects, Navbar, Footer
+                             SpinningBox, WetPaintButton, Skills, Experience,
+                             Projects, Navbar, Footer
   content/posts/            Blog posts as markdown files
-  data/                     experience.js, projects.js
+  data/                     experience.js, projects.js, skills.js
   lib/                      site.js (contact links, CV URL), posts.js (blog loader)
 ```
 
@@ -73,6 +73,6 @@ Posts are picked up automatically by `src/lib/posts.js`; no index to update.
   `kind: "concept"` shows as a private/code-proprietary concept).
 - **Experience / education:** edit `src/data/experience.js`.
 - **Role, location, links:** `src/lib/site.js` and `index.html` meta tags.
-- **Skills:** `src/components/SkillsGallery.jsx` (current),
-  `src/components/SkillsFuture.jsx` (next on the list),
-  `src/components/SkillTree.jsx` (the tree).
+- **Skills:** edit the groups in `src/data/skills.js` (`SKILL_GROUPS` for the
+  category cards, `NEXT_SKILLS` for "next on my list"). Icons come from
+  `devicons-react/icons/<Name>`.
