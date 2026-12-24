@@ -12,6 +12,8 @@ import AppDevelopment from "../assets/app_development.jpeg"
 import SteamDeck from "../assets/steamdeck.jpeg"
 import YouTube from "../assets/youtube.jpeg"
 import DataScience from "../assets/data_science.jpeg"
+import Hacker from "../assets/hacker.jpeg"
+import Blockchain from "../assets/blockchain.jpeg"
 
 
 const CARD_WIDTH = 350;
@@ -235,5 +237,61 @@ const items = [
     category: "Python | Java | JavaScript | Bash",
     title: "Software Engineering",
     description: "Over 8 years of experience coding in a variety of languages. I have also created and ran Python courses for internal employees at my previous organisation.",
+  },
+  {
+    id: 9,
+    image: ArtficialIntelligence,
+    category: "MCP | Python | LLM tooling",
+    title: "Agentic AI",
+    description: "Building MCP servers and multi-agent workflows that connect LLMs to real tools — small single-purpose tools, read-only defaults and preview-then-confirm writes.",
+  },
+  {
+    id: 10,
+    image: CloudComputing,
+    category: "Kubernetes | Argo CD | Civo",
+    title: "Cloud Native Platforms",
+    description: "Running Kubernetes clusters with GitOps, Vault-managed secrets and Terraform — across AWS and Civo.",
+  },
+  {
+    id: 11,
+    image: Coding,
+    category: "CI/CD | GitLab CI | GitHub Actions",
+    title: "Release Engineering",
+    description: "Shared CI templates that version themselves from commits, cut releases and announce them; iOS builds that archive and upload to TestFlight.",
+  },
+  {
+    id: 12,
+    image: Hacker,
+    category: "Go | Postgres | Docker",
+    title: "Backend Services",
+    description: "Writing small, fast services and CLI tooling in Go when Python isn't the right tool for the job.",
+  },
+  {
+    id: 13,
+    image: AppDevelopment,
+    category: "Swift | React | Vite",
+    title: "Personal Apps",
+    description: "Scratch, Chains, Sonic Companion and more — apps for golf practice, habits and my Mac, built because I wanted them to exist.",
+  },
+  {
+    id: 14,
+    image: DataScience,
+    category: "Neo4j | Postgres | Python",
+    title: "Knowledge Graphs",
+    description: "Modelling real-world relationships in Neo4j and building pipelines that turn messy data into something useful.",
+  },
+  {
+    id: 15,
+    image: Hacker,
+    category: "GitHub | Python | Swift",
+    title: "Open Source",
+    description: "A family of MCP servers on GitHub — golf, Fantasy Premier League, training, banking — with tests, docs and safe defaults.",
+  },
+  {
+    id: 16,
+    image: Blockchain,
+    category: "Web3 | Always learning",
+    title: "Tinkering & Curious",
+    description: "From blockchain experiments to Steam Deck mods — I like poking at whatever is new until it clicks.",
   },
 ];
